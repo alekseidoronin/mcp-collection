@@ -4,12 +4,11 @@
 
 - [Context7](https://github.com/upstash/context7)
 - [OpenAI GPT image generator](https://github.com/SureScaleAI/openai-gpt-image-mcp)
-- [GitLab](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gitlab)
-- [GitHub](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github)
 - [Playwright](https://github.com/microsoft/playwright-mcp)
 - [Supabase](https://supabase.com/docs/guides/getting-started/mcp)
 - [GetStack](https://getstack.coderr.online)
 - [PostgreSQL](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres)
+- [TestSprite](http://testsprite.com)
 
 ## Full json config:
 
@@ -55,27 +54,6 @@
         ],
         "description": "MCP server for getting templates"
       },
-      "github": {
-        "command": "npx",
-        "args": [
-          "-y",
-          "@modelcontextprotocol/server-github"
-        ],
-        "env": {
-          "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..."
-        }
-      },
-      "gitlab": {
-        "command": "npx",
-        "args": [
-          "-y",
-          "@modelcontextprotocol/server-gitlab"
-        ],
-        "env": {
-          "GITLAB_PERSONAL_ACCESS_TOKEN": "<YOUR_TOKEN>",
-          "GITLAB_API_URL": "https://gitlab.com/api/v4" // Optional, for self-hosted instances
-        }
-      },
       "postgres": {
         "command": "npx",
         "args": [
@@ -83,6 +61,13 @@
           "@modelcontextprotocol/server-postgres",
           "postgresql://login:password@host:port/db_name"
         ]
+      },
+      "TestSprite": {
+        "command": "npx @testsprite/testsprite-mcp@latest",
+        "env": {
+          "API_KEY": "..."
+        },
+        "args": []
       }
     }
 }
